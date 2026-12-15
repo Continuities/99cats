@@ -25,7 +25,7 @@
 		{m.title()}
 	</nav>
 
-	<main class="mx-auto max-w-md grow md:max-w-2xl">
+	<main class="grow">
 		{@render children()}
 	</main>
 
