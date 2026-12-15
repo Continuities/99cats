@@ -5,7 +5,7 @@
 
 <div class="relative aspect-square w-32">
 	<svg
-		class={`text-${colour} absolute z-0 w-full`}
+		class={`text-${colour} absolute z-0 w-full animate-spin animation-duration-[10s]`}
 		xmlns="http://www.w3.org/2000/svg"
 		viewBox="0 0 1000 1000"
 	>
@@ -15,7 +15,7 @@
 		></path>
 	</svg>
 	<div
-		class="align-center absolute inset-1/10 flex items-center justify-center text-center font-bold"
+		class="align-center absolute inset-1/6 flex items-center justify-center text-center font-bold"
 	>
 		{m.found()}
 	</div>
