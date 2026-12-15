@@ -1,0 +1,9 @@
+interface Cat {
+	id: string;
+	series: string;
+	number: number;
+	name: string;
+	image: string;
+	latitude: number;
+	longitude: number;
+}

@@ -18,7 +18,7 @@
 
 <ModeWatcher />
 
-<main class="mx-auto max-w-md md:max-w-2xl">
+<main class="mx-auto max-w-md p-2 md:max-w-2xl">
 	{@render children()}
 </main>
 

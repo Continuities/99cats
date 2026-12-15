@@ -11,5 +11,7 @@ export const load: PageServerLoad = async ({ params }) => {
 		error(404, 'Not found');
 	}
 
-	return { cat: result[0] };
+	const cat: Cat = result[0];
+
+	return { cat };
 };

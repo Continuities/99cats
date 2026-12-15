@@ -56,9 +56,10 @@
 		"tw-animate-css": "^1.5.0",
 		"typescript": "^6.0.3",
 		"typescript-eslint": "^8.72.2",
-		"vite": "^8.3.8"
+		"vite": "^8.3.8",
+		"dexie": "^4.4.7",
+		"mode-watcher": "^1.1.0"
 	},
 	"dependencies": {
-		"mode-watcher": "^1.1.0"
 	}
 }

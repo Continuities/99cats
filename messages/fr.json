@@ -1,5 +1,7 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"title": "99chats",
-	"found": "T'as trouvé le chat n°{number}!"
+	"found": "T'as trouvé le chat n°{number}!",
+	"noCats": "Va trouver des chats!",
+	"catNumber": "Chat n°{number}"
 }
