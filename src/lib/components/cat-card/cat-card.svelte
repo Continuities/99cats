@@ -13,8 +13,8 @@
 			<CatIcon size="64" />
 		</div>
 	{/if}
-	<Card.Header>
-		<Card.Title>{name ?? '???'}</Card.Title>
+	<Card.Header class="gap-0">
 		<Card.Description>{number ? m.catNumber({ number }) : '???'}</Card.Description>
+		<Card.Title>{name ?? '???'}</Card.Title>
 	</Card.Header>
 </Card.Root>
