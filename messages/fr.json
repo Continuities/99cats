@@ -1,4 +1,5 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
-	"hello_world": "Hello, {name} from fr!"
+	"title": "99chats",
+	"found": "T'as trouvé le chat n°{number}!"
 }
