@@ -22,7 +22,7 @@
 	</div>
 {/if}
 
-<div class="flex flex-col">
+<div class="mx-auto flex max-w-lg flex-col">
 	<div class="flex flex-col px-3 py-6">
 		<div class="text-sm text-muted-foreground">
 			{m.catNumber({ number: cat.number })}

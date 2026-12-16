@@ -7,7 +7,7 @@
 
 <Card.Root class={`pt-0 ${image ? '' : 'opacity-50'}`}>
 	{#if image}
-		<img src={image} alt={name} />
+		<img src={image} alt={name} class="aspect-video object-cover object-top" />
 	{:else}
 		<div class="flex aspect-video items-center justify-center bg-background text-muted">
 			<CatIcon size="64" />
