@@ -6,4 +6,6 @@ interface Cat {
 	image: string;
 	latitude: number;
 	longitude: number;
+	artistName?: string;
+	artistUrl?: string;
 }

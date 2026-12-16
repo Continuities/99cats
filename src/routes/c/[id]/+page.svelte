@@ -1,5 +1,7 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
+	import { page } from '$app/state';
+	import { goto } from '$app/navigation';
 	import * as m from '#lib/paraglide/messages.js';
 	import { addCat } from '#lib/clowder.ts';
 	import { Button } from '#ui/button/index.ts';
@@ -7,16 +9,17 @@
 	import Badge from '#lib/components/badge/badge.svelte';
 
 	let { data }: PageProps = $props();
-	let { cat, isNewFind } = $derived(data);
+	let { cat, wasFound } = $derived(data);
 
 	$effect(() => {
-		if (isNewFind) {
+		if (wasFound) {
 			addCat(cat);
+			goto(page.url.pathname, { state: {}, shallow: true, replace: true });
 		}
 	});
 </script>
 
-{#if isNewFind}
+{#if wasFound}
 	<div class="fixed top-2 right-2">
 		<Badge colour="primary" />
 	</div>

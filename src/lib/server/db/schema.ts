@@ -7,6 +7,7 @@ export const cat = sqliteTable(
 		id: text('id')
 			.primaryKey()
 			.$defaultFn(() => crypto.randomUUID()),
+		secret: text('secret').$defaultFn(() => crypto.randomUUID()),
 		name: text('name').notNull(),
 		image: text('image').notNull(),
 		number: integer('number').notNull(),
@@ -14,7 +15,9 @@ export const cat = sqliteTable(
 			.notNull()
 			.$defaultFn(() => crypto.randomUUID()),
 		latitude: real('latitude').notNull(),
-		longitude: real('longitude').notNull()
+		longitude: real('longitude').notNull(),
+		artistName: text('artist_name'),
+		artistUrl: text('artist_url')
 	},
 	(t) => [
 		unique().on(t.series, t.number),
