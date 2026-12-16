@@ -35,7 +35,7 @@
 </div>
 
 <div class="fixed right-0 bottom-20 left-0 flex justify-center">
-	<Button href="/clowder" aria-label="m.clowder()">
+	<Button href="/" aria-label="m.clowder()">
 		<CatIcon data-icon="inline-start" />{m.clowder()}
 	</Button>
 </div>

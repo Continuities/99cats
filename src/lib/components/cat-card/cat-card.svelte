@@ -5,7 +5,7 @@
 	let { image, name, number }: Partial<Cat> = $props();
 </script>
 
-<Card.Root class={`pt-0${image ? '' : ' opacity-50'}`}>
+<Card.Root class={`pt-0 ${image ? '' : 'opacity-50'}`}>
 	{#if image}
 		<img src={image} alt={name} />
 	{:else}

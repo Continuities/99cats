@@ -1,11 +1,21 @@
 <script lang="ts">
-	import * as Card from '#ui/card/index.ts';
-	import * as m from '#lib/paraglide/messages.js';
+	import { cats } from '#lib/clowder.ts';
+	import CatCard from '#lib/components/cat-card/cat-card.svelte';
+
+	let catSet = $derived(new Set(($cats ?? []).map((c) => c.number)));
 </script>
 
-<Card.Root>
-	<Card.Header>
-		<Card.Title>{m.title()}</Card.Title>
-	</Card.Header>
-	<Card.Content>TODO</Card.Content>
-</Card.Root>
+<div class="px-3 py-6">
+	<div class="grid grid-cols-2 gap-2 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 2xl:grid-cols-10">
+		{#each $cats as cat (cat.id)}
+			<a href={`/c/${cat.id}`}>
+				<CatCard {...cat} />
+			</a>
+		{/each}
+		{#each { length: 99 }, i}
+			{#if !catSet.has(i + 1)}
+				<CatCard number={i + 1} />
+			{/if}
+		{/each}
+	</div>
+</div>
