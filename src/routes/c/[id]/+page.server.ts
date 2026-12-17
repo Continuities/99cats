@@ -4,6 +4,26 @@ import { db } from '#lib/server/db/index.ts';
 import { eq } from 'drizzle-orm';
 import { cat as CAT_TABLE } from '#lib/server/db/schema.ts';
 
+const hasLocation = (o: any) => typeof o.latitude === 'number' && typeof o.longitude === 'number';
+const canRelease = (cat: Cat) => !hasLocation(cat);
+const catFromRow = (row: typeof CAT_TABLE.$inferSelect) => {
+	const cat: Cat = {
+		id: row.id,
+		series: row.series,
+		number: row.number,
+		name: row.name,
+		image: row.image,
+		artistName: row.artistName ?? undefined,
+		artistUrl: row.artistUrl ?? undefined
+	};
+
+	if (hasLocation(row)) {
+		cat.latitude = row.latitude!;
+		cat.longitude = row.longitude!;
+	}
+	return cat;
+};
+
 export const load: PageServerLoad = async ({ url, params }) => {
 	const { id } = params;
 	const secret = url.searchParams.get('s') ?? '';
@@ -13,21 +33,35 @@ export const load: PageServerLoad = async ({ url, params }) => {
 	}
 
 	const wasFound = secret === result.secret;
-	const hasLocation = typeof result.latitude === 'number' && typeof result.longitude === 'number';
-	const canRelease = !hasLocation;
+	const cat = catFromRow(result);
 
-	const cat: Cat = {
-		id: result.id,
-		series: result.series,
-		number: result.number,
-		name: result.name,
-		image: result.image
-	};
+	return { cat, wasFound, canRelease: canRelease(cat) };
+};
 
-	if (hasLocation) {
-		cat.latitude = result.latitude!;
-		cat.longitude = result.longitude!;
+export const actions = {
+	release: async ({ params, request }) => {
+		const { id } = params;
+		const data = await request.formData();
+		const latitude = Number(data.get('latitude')?.valueOf());
+		const longitude = Number(data.get('longitude')?.valueOf());
+		if (isNaN(latitude) || isNaN(longitude)) {
+			error(400, 'Invalid');
+		}
+		const result = (await db.select().from(CAT_TABLE).where(eq(CAT_TABLE.id, id)))[0];
+		if (!result) {
+			error(404, 'Not found');
+		}
+		const cat = catFromRow(result);
+		if (!canRelease(cat)) {
+			error(401, 'Unauthorised');
+		}
+		console.log(`release the cat (${latitude}, ${longitude})!`);
+		await db
+			.update(CAT_TABLE)
+			.set({
+				latitude,
+				longitude
+			})
+			.where(eq(CAT_TABLE.id, id));
 	}
-
-	return { cat, wasFound, canRelease };
 };

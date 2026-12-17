@@ -9,7 +9,7 @@
 	let { cats, center }: Props = $props();
 </script>
 
-<div class="aspect-video w-full">
+<div class="z-0 aspect-video w-full">
 	<Map
 		options={{
 			center: [center.latitude, center.longitude],

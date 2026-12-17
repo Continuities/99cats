@@ -45,33 +45,37 @@
 </script>
 
 <Dialog.Root open>
-	<form>
-		<Dialog.Content
-			interactOutsideBehavior="ignore"
-			escapeKeydownBehavior="ignore"
-			showCloseButton={false}
-		>
-			<Dialog.Header>
-				<Dialog.Title>{m.releaseTitle({ number: cat.number })}</Dialog.Title>
-				<Dialog.Description>{m.releaseDescription()}</Dialog.Description>
-			</Dialog.Header>
-			{#if loadState === 'loading'}
-				<div class="flex w-full justify-center">
-					<Spinner class="size-18" />
-				</div>
-			{:else if location && loadState === 'pending'}
-				{m.verifyLocation()}
-				{#if browser}
-					{#await import('#lib/components/cat-map/cat-map.svelte') then { default: CatMap }}
-						<CatMap cats={[location]} center={location} />
-					{/await}
-				{/if}
-			{:else}
-				{m.noLocation()}
+	<Dialog.Content
+		interactOutsideBehavior="ignore"
+		escapeKeydownBehavior="ignore"
+		showCloseButton={false}
+	>
+		<Dialog.Header>
+			<Dialog.Title>{m.releaseTitle({ number: cat.number })}</Dialog.Title>
+			<Dialog.Description>{m.releaseDescription()}</Dialog.Description>
+		</Dialog.Header>
+		{#if loadState === 'loading'}
+			<div class="flex w-full justify-center">
+				<Spinner class="size-18" />
+			</div>
+		{:else if location && loadState === 'pending'}
+			{m.verifyLocation()}
+			{#if browser}
+				{#await import('#lib/components/cat-map/cat-map.svelte') then { default: CatMap }}
+					<CatMap cats={[location]} center={location} />
+				{/await}
 			{/if}
-			<Dialog.Footer>
-				<Button type="submit" disabled={!canRelease}>{m.releaseButton()}</Button>
-			</Dialog.Footer>
-		</Dialog.Content>
-	</form>
+		{:else}
+			{m.noLocation()}
+		{/if}
+		<Dialog.Footer>
+			<form method="POST" action="?/release">
+				{#if location}
+					<input type="hidden" name="latitude" value={location.latitude} />
+					<input type="hidden" name="longitude" value={location.longitude} />
+				{/if}
+				<Button class="w-full" type="submit" disabled={!canRelease}>{m.releaseButton()}</Button>
+			</form>
+		</Dialog.Footer>
+	</Dialog.Content>
 </Dialog.Root>

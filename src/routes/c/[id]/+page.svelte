@@ -6,6 +6,7 @@
 	import { addCat } from '#lib/clowder.ts';
 	import { Button } from '#ui/button/index.ts';
 	import CatIcon from '@lucide/svelte/icons/cat';
+	import PaletteIcon from '@lucide/svelte/icons/palette';
 	import Badge from '#lib/components/badge/badge.svelte';
 	import ReleaseDialog from '#lib/components/release-dialog/release-dialog.svelte';
 	import { browser } from '$app/env';
@@ -36,10 +37,15 @@
 		<div class="text-2xl">
 			{cat.name}
 		</div>
+		{#if cat.artistName}
+			<a href={cat.artistUrl} target="_blank" class="flex items-center gap-1 text-lg">
+				<PaletteIcon size="18" />{cat.artistName}
+			</a>
+		{/if}
 	</div>
 	<img src={cat.image} alt={cat.name} />
 	{#if isReleased}
-		<div>
+		<div class="p-4 text-lg">
 			{m.foundAt()}
 		</div>
 		{#if browser}
@@ -50,7 +56,7 @@
 				/>
 			{/await}
 		{/if}
-	{:else}
+	{:else if canRelease}
 		<ReleaseDialog {cat} />
 	{/if}
 </div>
