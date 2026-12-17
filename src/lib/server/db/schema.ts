@@ -14,8 +14,8 @@ export const cat = sqliteTable(
 		series: text('series')
 			.notNull()
 			.$defaultFn(() => crypto.randomUUID()),
-		latitude: real('latitude').notNull(),
-		longitude: real('longitude').notNull(),
+		latitude: real('latitude'),
+		longitude: real('longitude'),
 		artistName: text('artist_name'),
 		artistUrl: text('artist_url')
 	},

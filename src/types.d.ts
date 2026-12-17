@@ -4,8 +4,13 @@ interface Cat {
 	number: number;
 	name: string;
 	image: string;
-	latitude: number;
-	longitude: number;
+	latitude?: number;
+	longitude?: number;
 	artistName?: string;
 	artistUrl?: string;
+}
+
+interface CatLocation {
+	latitude: number;
+	longitude: number;
 }

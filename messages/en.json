@@ -2,8 +2,14 @@
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"title": "99cats",
 	"found": "You found a cat!",
+	"foundAt": "Found at",
 	"noCats": "Go find some cats!",
 	"catNumber": "Cat #{number}",
 	"clowder": "Visit your clowder",
+	"releaseTitle": "Ready to release cat #{number}?",
+	"releaseDescription": "This will record the cat's real location in the system. Once released, a cat is ready for anyone to find!",
+	"verifyLocation": "Make sure this location looks correct before releasing the cat.",
+	"noLocation": "We need your location to release the cat. Please enable location services and try again.",
+	"releaseButton": "Release!",
 	"license": "All content subject to the terms of the {#link to=|https://www.gnu.org/licenses/agpl-3.0.en.html|}GPLv3{/link}"
 }

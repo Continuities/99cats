@@ -13,16 +13,21 @@ export const load: PageServerLoad = async ({ url, params }) => {
 	}
 
 	const wasFound = secret === result.secret;
+	const hasLocation = typeof result.latitude === 'number' && typeof result.longitude === 'number';
+	const canRelease = !hasLocation;
 
 	const cat: Cat = {
 		id: result.id,
 		series: result.series,
 		number: result.number,
 		name: result.name,
-		image: result.image,
-		latitude: result.latitude,
-		longitude: result.longitude
+		image: result.image
 	};
 
-	return { cat, wasFound };
+	if (hasLocation) {
+		cat.latitude = result.latitude!;
+		cat.longitude = result.longitude!;
+	}
+
+	return { cat, wasFound, canRelease };
 };

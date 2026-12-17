@@ -7,9 +7,12 @@
 	import { Button } from '#ui/button/index.ts';
 	import CatIcon from '@lucide/svelte/icons/cat';
 	import Badge from '#lib/components/badge/badge.svelte';
+	import ReleaseDialog from '#lib/components/release-dialog/release-dialog.svelte';
+	import { browser } from '$app/env';
 
 	let { data }: PageProps = $props();
-	let { cat, wasFound } = $derived(data);
+	let { cat, wasFound, canRelease } = $derived(data);
+	let isReleased = $derived(typeof cat.latitude === 'number' && typeof cat.longitude === 'number');
 
 	$effect(() => {
 		if (wasFound) {
@@ -19,7 +22,7 @@
 	});
 </script>
 
-{#if wasFound}
+{#if wasFound && isReleased}
 	<div class="fixed top-2 right-2">
 		<Badge colour="primary" />
 	</div>
@@ -35,6 +38,21 @@
 		</div>
 	</div>
 	<img src={cat.image} alt={cat.name} />
+	{#if isReleased}
+		<div>
+			{m.foundAt()}
+		</div>
+		{#if browser}
+			{#await import('#lib/components/cat-map/cat-map.svelte') then { default: CatMap }}
+				<CatMap
+					cats={[{ latitude: cat.latitude!, longitude: cat.longitude! }]}
+					center={{ latitude: cat.latitude!, longitude: cat.longitude! }}
+				/>
+			{/await}
+		{/if}
+	{:else}
+		<ReleaseDialog {cat} />
+	{/if}
 </div>
 
 <div class="fixed right-0 bottom-20 left-0 flex justify-center">

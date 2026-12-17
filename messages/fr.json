@@ -2,8 +2,14 @@
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"title": "99chats",
 	"found": "T'as trouvé un chat!",
+	"foundAt": "Trouvé à",
 	"noCats": "Va trouver des chats!",
 	"catNumber": "Chat n°{number}",
 	"clowder": "Visite ta bande de chats",
+	"releaseTitle": "Prêt à relâcher le chat n°{number} ?",
+	"releaseDescription": "Cela enregistrera l'emplacement réel du chat dans le système. Une fois relâché, le chat pourra être trouvé par n'importe qui!",
+	"verifyLocation": "Assurez-vous que cet endroit convient avant de relâcher le chat.",
+	"noLocation": "Nous avons besoin de votre position pour libérer le chat. Veuillez activer les services de localisation et réessayer.",
+	"releaseButton": "Libération!",
 	"license": "Tout le contenu est assujetti aux conditions de la {#link to=|https://www.gnu.org/licenses/agpl-3.0.en.html|}GPLv3{/link}."
 }
