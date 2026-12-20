@@ -1,4 +1,5 @@
 interface Cat {
+	id: string;
 	series: number;
 	number: number;
 	name: string;

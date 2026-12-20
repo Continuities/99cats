@@ -3,23 +3,9 @@ import { error } from '@sveltejs/kit';
 import { db } from '#lib/server/db/index.ts';
 import { and, eq } from 'drizzle-orm';
 import { cat as CAT_TABLE } from '#lib/server/db/schema.ts';
-import Sqids from 'sqids';
-
-const sqids = new Sqids({
-	minLength: 6
-});
 
 const getCat = async (id: string) => {
-	const [series, number] = sqids.decode(id);
-	if (series === undefined || number === undefined) {
-		throw error(404, 'Not found');
-	}
-	const result = (
-		await db
-			.select()
-			.from(CAT_TABLE)
-			.where(and(eq(CAT_TABLE.series, series), eq(CAT_TABLE.number, number)))
-	)[0];
+	const result = (await db.select().from(CAT_TABLE).where(eq(CAT_TABLE.id, id)))[0];
 	if (!result) {
 		throw error(404, 'Not found');
 	}
@@ -30,6 +16,7 @@ const hasLocation = (o: any) => typeof o.latitude === 'number' && typeof o.longi
 const canRelease = (cat: Cat) => !hasLocation(cat);
 const catFromRow = (row: typeof CAT_TABLE.$inferSelect) => {
 	const cat: Cat = {
+		id: row.id,
 		series: row.series,
 		number: row.number,
 		name: row.name,

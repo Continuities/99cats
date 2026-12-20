@@ -69,7 +69,7 @@
 			{m.noLocation()}
 		{/if}
 		<Dialog.Footer>
-			<form method="POST" action="?/release">
+			<form class="w-full" method="POST" action="?/release">
 				{#if location}
 					<input type="hidden" name="latitude" value={location.latitude} />
 					<input type="hidden" name="longitude" value={location.longitude} />
