@@ -1,14 +1,35 @@
 import type { PageServerLoad } from './$types';
 import { error } from '@sveltejs/kit';
 import { db } from '#lib/server/db/index.ts';
-import { eq } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 import { cat as CAT_TABLE } from '#lib/server/db/schema.ts';
+import Sqids from 'sqids';
+
+const sqids = new Sqids({
+	minLength: 6
+});
+
+const getCat = async (id: string) => {
+	const [series, number] = sqids.decode(id);
+	if (series === undefined || number === undefined) {
+		throw error(404, 'Not found');
+	}
+	const result = (
+		await db
+			.select()
+			.from(CAT_TABLE)
+			.where(and(eq(CAT_TABLE.series, series), eq(CAT_TABLE.number, number)))
+	)[0];
+	if (!result) {
+		throw error(404, 'Not found');
+	}
+	return result;
+};
 
 const hasLocation = (o: any) => typeof o.latitude === 'number' && typeof o.longitude === 'number';
 const canRelease = (cat: Cat) => !hasLocation(cat);
 const catFromRow = (row: typeof CAT_TABLE.$inferSelect) => {
 	const cat: Cat = {
-		id: row.id,
 		series: row.series,
 		number: row.number,
 		name: row.name,
@@ -27,14 +48,9 @@ const catFromRow = (row: typeof CAT_TABLE.$inferSelect) => {
 export const load: PageServerLoad = async ({ url, params }) => {
 	const { id } = params;
 	const secret = url.searchParams.get('s') ?? '';
-	const result = (await db.select().from(CAT_TABLE).where(eq(CAT_TABLE.id, id)))[0];
-	if (!result) {
-		error(404, 'Not found');
-	}
-
+	const result = await getCat(id);
 	const wasFound = secret === result.secret;
 	const cat = catFromRow(result);
-
 	return { cat, wasFound, canRelease: canRelease(cat) };
 };
 
@@ -47,10 +63,7 @@ export const actions = {
 		if (isNaN(latitude) || isNaN(longitude)) {
 			error(400, 'Invalid');
 		}
-		const result = (await db.select().from(CAT_TABLE).where(eq(CAT_TABLE.id, id)))[0];
-		if (!result) {
-			error(404, 'Not found');
-		}
+		const result = await getCat(id);
 		const cat = catFromRow(result);
 		if (!canRelease(cat)) {
 			error(401, 'Unauthorised');
@@ -62,6 +75,6 @@ export const actions = {
 				latitude,
 				longitude
 			})
-			.where(eq(CAT_TABLE.id, id));
+			.where(and(eq(CAT_TABLE.series, cat.series), eq(CAT_TABLE.number, cat.number)));
 	}
 };

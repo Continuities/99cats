@@ -1,26 +1,23 @@
 import { sql } from 'drizzle-orm';
-import { integer, sqliteTable, text, real, unique, check } from 'drizzle-orm/sqlite-core';
+import { integer, sqliteTable, text, real, check, primaryKey } from 'drizzle-orm/sqlite-core';
+
+const randomSecret = () => crypto.getRandomValues(new Uint8Array(3)).toHex();
 
 export const cat = sqliteTable(
 	'cat',
 	{
-		id: text('id')
-			.primaryKey()
-			.$defaultFn(() => crypto.randomUUID()),
-		secret: text('secret').$defaultFn(() => crypto.randomUUID()),
+		series: integer('series').notNull(),
+		number: integer('number').notNull(),
+		secret: text('secret').$defaultFn(randomSecret),
 		name: text('name').notNull(),
 		image: text('image').notNull(),
-		number: integer('number').notNull(),
-		series: text('series')
-			.notNull()
-			.$defaultFn(() => crypto.randomUUID()),
 		latitude: real('latitude'),
 		longitude: real('longitude'),
 		artistName: text('artist_name'),
 		artistUrl: text('artist_url')
 	},
 	(t) => [
-		unique().on(t.series, t.number),
+		primaryKey({ columns: [t.series, t.number] }),
 		check('lat_check', sql`${t.latitude} >= -90.0 AND ${t.latitude} <= 90.0`),
 		check('lon_check', sql`${t.longitude} >= -180.0 AND ${t.longitude} <= 180.0`)
 	]
