@@ -1,44 +1,17 @@
-import type { PageServerLoad } from './$types';
+import { canRelease, getCat, releaseCat } from '#lib/server/db/cat.ts';
 import { error } from '@sveltejs/kit';
-import { db } from '#lib/server/db/index.ts';
-import { and, eq } from 'drizzle-orm';
-import { cat as CAT_TABLE } from '#lib/server/db/schema.ts';
-
-const getCat = async (id: string) => {
-	const result = (await db.select().from(CAT_TABLE).where(eq(CAT_TABLE.id, id)))[0];
-	if (!result) {
-		throw error(404, 'Not found');
-	}
-	return result;
-};
-
-const hasLocation = (o: any) => typeof o.latitude === 'number' && typeof o.longitude === 'number';
-const canRelease = (cat: Cat) => !hasLocation(cat);
-const catFromRow = (row: typeof CAT_TABLE.$inferSelect) => {
-	const cat: Cat = {
-		id: row.id,
-		series: row.series,
-		number: row.number,
-		name: row.name,
-		image: row.image,
-		artistName: row.artistName ?? undefined,
-		artistUrl: row.artistUrl ?? undefined
-	};
-
-	if (hasLocation(row)) {
-		cat.latitude = row.latitude!;
-		cat.longitude = row.longitude!;
-	}
-	return cat;
-};
+import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ url, params }) => {
 	const { id } = params;
-	const secret = url.searchParams.get('s') ?? '';
-	const result = await getCat(id);
-	const wasFound = secret === result.secret;
-	const cat = catFromRow(result);
-	return { cat, wasFound, canRelease: canRelease(cat) };
+	const providedSecret = url.searchParams.get('s') ?? '';
+	try {
+		const [cat, secret] = await getCat(id);
+		const wasFound = providedSecret === secret;
+		return { cat, wasFound, canRelease: canRelease(cat) };
+	} catch (e) {
+		error(404, 'Not found');
+	}
 };
 
 export const actions = {
@@ -50,18 +23,12 @@ export const actions = {
 		if (isNaN(latitude) || isNaN(longitude)) {
 			error(400, 'Invalid');
 		}
-		const result = await getCat(id);
-		const cat = catFromRow(result);
+		const [cat] = await getCat(id);
+
 		if (!canRelease(cat)) {
 			error(401, 'Unauthorised');
 		}
+		releaseCat(cat, { latitude, longitude });
 		console.log(`release the cat (${latitude}, ${longitude})!`);
-		await db
-			.update(CAT_TABLE)
-			.set({
-				latitude,
-				longitude
-			})
-			.where(and(eq(CAT_TABLE.series, cat.series), eq(CAT_TABLE.number, cat.number)));
 	}
 };
