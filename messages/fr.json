@@ -11,5 +11,6 @@
 	"verifyLocation": "Assurez-vous que cet endroit convient avant de relâcher le chat.",
 	"noLocation": "Nous avons besoin de votre position pour libérer le chat. Veuillez activer les services de localisation et réessayer.",
 	"releaseButton": "Libération!",
+	"by": "Par {artist}",
 	"license": "Tout le contenu est assujetti aux conditions de la {#link to=|https://www.gnu.org/licenses/agpl-3.0.en.html|}GPLv3{/link}."
 }

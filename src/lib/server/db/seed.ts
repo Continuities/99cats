@@ -48,6 +48,13 @@ async function main() {
 			image: '/img/cat-6.jpg',
 			number: 6,
 			series: 1
+		},
+		{
+			id: getId({ series: 1, number: 99 }),
+			name: 'Last Cat',
+			image: '/img/nyan.jpg',
+			number: 99,
+			series: 1
 		}
 	]);
 
