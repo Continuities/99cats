@@ -13,5 +13,9 @@
 	"releaseButton": "Libération!",
 	"by": "Par {artist}",
 	"license": "99chats est assujetti aux conditions de la {#link to=|https://www.gnu.org/licenses/agpl-3.0.en.html|}GPLv3{/link}.",
-	"artLicense": "Tous les droits d'auteur sur les œuvres appartiennent à l'artiste"
+	"artLicense": "Tous les droits d'auteur sur les œuvres appartiennent à l'artiste",
+	"what": "Qu'est-ce que 99chats?",
+	"what_intro": "Des chats errent dans les rues de Montréal!",
+	"what_description": "99cats est un projet d'art urbain public qui encourage l'exploration et la découverte de la ville et des riches communautés artistiques qu'elle abrite.",
+	"what_instructions": "Trouvez un chat et numérisez son code QR. 99cats garde la trace de tous les chats que vous avez trouvés, pour que vous puissiez épater vos amis."
 }

@@ -13,5 +13,9 @@
 	"releaseButton": "Release!",
 	"by": "By {artist}",
 	"license": "99cats is subject to the terms of the {#link to=|https://www.gnu.org/licenses/agpl-3.0.en.html|}GPLv3{/link}",
-	"artLicense": "All art is the copyright of the artist"
+	"artLicense": "All art is the copyright of the artist",
+	"what": "What is 99cats?",
+	"what_intro": "Cats are loose in the streets of Montréal!",
+	"what_description": "99cats is a public street art project encouraging exploration and discovery, of the city and of the rich artistic communities that it supports.",
+	"what_instructions": "Find a cat and scan its QR code. 99cats keeps track of all the cats you have found so you can show off to your friends."
 }

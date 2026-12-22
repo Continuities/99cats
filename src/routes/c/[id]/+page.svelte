@@ -24,7 +24,7 @@
 </script>
 
 {#if wasFound && isReleased}
-	<div class="fixed top-2 right-2">
+	<div class="pointer-events-none fixed top-2 right-2">
 		<Badge colour="primary" />
 	</div>
 {/if}
