@@ -9,6 +9,7 @@
 	import type { LayoutProps } from './$types';
 	import { ModeWatcher } from 'mode-watcher';
 	import * as m from '#lib/paraglide/messages.js';
+	import Cat from '@lucide/svelte/icons/cat';
 
 	let { children }: LayoutProps = $props();
 </script>
@@ -22,8 +23,11 @@
 <ModeWatcher />
 
 <div class="absolute top-0 right-0 bottom-0 left-0 flex flex-col">
-	<nav class="flex shrink-0 items-center bg-secondary p-3 text-3xl text-secondary-foreground">
-		{m.title()}
+	<nav class="flex shrink-0 bg-secondary p-3 text-3xl text-secondary-foreground">
+		<div class="flex items-center gap-2">
+			<Cat size="32" />
+			{m.title()}
+		</div>
 	</nav>
 
 	<main class="grow">
@@ -36,9 +40,12 @@
 		<div>
 			<ParaglideMessage message={m.license}>
 				{#snippet link({ children, options })}
-					<a href={localizeHref(options.to)}>{@render children?.()}</a>
+					<a href={localizeHref(options.to)} target="_blank" class="underline">
+						{@render children?.()}
+					</a>
 				{/snippet}
 			</ParaglideMessage>
+			<div>{m.artLicense()}</div>
 		</div>
 		<a href="https://github.com/Continuities/99cats" target="_blank" aria-label="github">
 			<svg
