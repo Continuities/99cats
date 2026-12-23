@@ -17,5 +17,15 @@
 	"what": "What is 99cats?",
 	"what_intro": "Cats are loose in the streets of Montréal!",
 	"what_description": "99cats is a public street art project encouraging exploration and discovery, of the city and of the rich artistic communities that it supports.",
-	"what_instructions": "Find a cat and scan its QR code. 99cats keeps track of all the cats you have found so you can show off to your friends."
+	"what_instructions": "Find a cat and scan its QR code. 99cats keeps track of all the cats you have found so you can show off to your friends.",
+	"add": "Add a cat",
+	"add_description": "Upload a new cat to 99cats. Once uploaded, you'll be able to generate a poster that's ready for the streets!",
+	"add_name": "Name the cat",
+	"add_artist": "Name the artist",
+	"add_artist_url": "(Optional) Link to the artist's website",
+	"add_image": "Upload the cat",
+	"add_file": "Choose file",
+	"add_number": "Number the cat",
+	"add_success": "Uploaded cat #{number} ◝(ᵔᵕᵔ)◜",
+	"add_failure": "Uploading cat failed (╥﹏╥)"
 }

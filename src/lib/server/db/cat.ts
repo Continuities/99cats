@@ -19,6 +19,8 @@ export const getCat = async (id: string): Promise<[Cat, string]> => {
 	return [catFromRow(result), result.secret ?? ''];
 };
 
+export const saveCat = async (cat: Cat) => db.insert(CAT).values(cat);
+
 export const hasLocation = (o: any) =>
 	typeof o.latitude === 'number' && typeof o.longitude === 'number';
 
@@ -32,6 +34,39 @@ export const releaseCat = async (cat: Cat, { latitude, longitude }: CatLocation)
 			longitude
 		})
 		.where(eq(CAT.id, cat.id));
+};
+
+export const getCats = async (series: number): Promise<Cat[]> => {
+	const result = await db.select().from(CAT).where(eq(CAT.series, series));
+	return result.map(catFromRow);
+};
+
+const nullifyEmpty = (s: string | undefined) => ((s ?? '').length === 0 ? undefined : s);
+export const catFromForm = (form: FormData): Cat => {
+	const series = form.get('series');
+	const number = form.get('number');
+	const name = form.get('name');
+	const image = form.get('image');
+	const artist = form.get('artist');
+	const artistUrl = form.get('artist_url');
+
+	console.log(form);
+
+	for (const field of [series, number, name, image, artist]) {
+		if (field === null) {
+			throw new Error('Invalid form data');
+		}
+	}
+
+	return {
+		id: getId({ series: Number(series!.valueOf()), number: Number(number!.valueOf()) }),
+		series: Number(series!.valueOf()),
+		number: Number(number!.valueOf()),
+		name: name!.toString(),
+		image: image!.toString(),
+		artistName: artist!.toString(),
+		artistUrl: nullifyEmpty(artistUrl?.toString())
+	};
 };
 
 const catFromRow = (row: typeof CAT.$inferSelect) => {

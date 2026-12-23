@@ -62,7 +62,7 @@
 	{/if}
 </div>
 
-<div class="fixed right-0 bottom-20 left-0 flex justify-center">
+<div class="fixed right-0 bottom-24 left-0 flex justify-center">
 	<Button href="/" aria-label="m.clowder()">
 		<CatIcon data-icon="inline-start" />{m.clowder()}
 	</Button>
