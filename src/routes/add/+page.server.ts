@@ -1,9 +1,10 @@
-import { error } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { getCats, getId, saveCat } from '#lib/server/db/cat.ts';
 import * as m from '#lib/paraglide/messages.js';
 import path from 'node:path';
 import { writeFile } from 'node:fs/promises';
+import { UPLOAD_BUCKET } from '$app/env/private';
+import { Storage, type Bucket } from '@google-cloud/storage';
 
 const SERIES = 1;
 
@@ -36,10 +37,19 @@ export const actions = {
 } satisfies Actions;
 
 const saveFile = async (filename: string, file: File) => {
-	// TODO: support saving to bucket
-	const uploadPath = path.resolve('static', 'img', filename);
-	const buffer = Buffer.from(await file.arrayBuffer());
-	return writeFile(uploadPath, buffer);
+	if (UPLOAD_BUCKET) {
+		const bucket = new Storage().bucket(UPLOAD_BUCKET);
+		const buffer = Buffer.from(await file.arrayBuffer());
+		return bucket.file(filename).save(buffer, {
+			resumable: false,
+			contentType: file.type,
+			metadata: { cacheControl: 'public, max-age=31536000, immutable' }
+		});
+	} else {
+		const uploadPath = path.resolve('static', 'img', filename);
+		const buffer = Buffer.from(await file.arrayBuffer());
+		return writeFile(uploadPath, buffer);
+	}
 };
 
 const nullifyEmpty = (s: string | undefined) => ((s ?? '').length === 0 ? undefined : s);

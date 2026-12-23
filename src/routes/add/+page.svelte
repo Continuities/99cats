@@ -16,6 +16,7 @@
 	let hideStatus = $state(true);
 	let { freeNumbers, series } = $derived(data);
 	let previewUrl = $state<string | null>(null);
+	let busy = $state(false);
 
 	const onFileChange = (e: Event) => {
 		const file = (e.currentTarget as HTMLInputElement).files?.[0];
@@ -29,6 +30,7 @@
 		if (!form) {
 			return;
 		}
+		busy = false;
 		previewUrl = null;
 		hideStatus = false;
 		const timer = setTimeout(() => {
@@ -38,7 +40,13 @@
 	});
 </script>
 
-<form class="mx-auto my-8 max-w-lg px-4" method="POST" enctype="multipart/form-data" use:enhance>
+<form
+	class="mx-auto my-8 max-w-lg px-4"
+	method="POST"
+	enctype="multipart/form-data"
+	use:enhance
+	onsubmit={() => (busy = true)}
+>
 	<input type="hidden" name="series" value={series} />
 	<Field.Group>
 		<Field.Set>
@@ -95,7 +103,7 @@
 			</Field.Field>
 		</Field.Group>
 		<Field.Field orientation="horizontal">
-			<Button type="submit">Submit</Button>
+			<Button type="submit" disabled={busy}>Submit</Button>
 			<Button variant="outline" type="button" href="/">Cancel</Button>
 		</Field.Field>
 	</Field.Group>

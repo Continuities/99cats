@@ -11,6 +11,8 @@ const required = (name: string) => (value?: string) => {
 	throw new Error(`${name} is required`);
 };
 
+const optional = (name: string) => (value?: string) => value;
+
 export const variables = defineEnvVars({
 	DATABASE_URL: {
 		description: 'The database connection string.',
@@ -30,5 +32,9 @@ export const variables = defineEnvVars({
 		description: 'Base path for images.',
 		schema: required('IMAGE_PATH'),
 		public: true
+	},
+	UPLOAD_BUCKET: {
+		description: 'Google Cloud bucket to upload to. If missing, uploads to the local filesystem.',
+		schema: optional('UPLOAD_BUCKET')
 	}
 });
