@@ -10,15 +10,26 @@
 	import CircleCheckIcon from '@lucide/svelte/icons/circle-check';
 	import CircleXIcon from '@lucide/svelte/icons/circle-x';
 	import { fade } from 'svelte/transition';
+	import { enhance } from '$app/forms';
 
 	let { data, form }: PageProps = $props();
 	let hideStatus = $state(true);
 	let { freeNumbers, series } = $derived(data);
+	let previewUrl = $state<string | null>(null);
+
+	const onFileChange = (e: Event) => {
+		const file = (e.currentTarget as HTMLInputElement).files?.[0];
+		if (previewUrl) {
+			URL.revokeObjectURL(previewUrl);
+		}
+		previewUrl = file ? URL.createObjectURL(file) : null;
+	};
 
 	$effect(() => {
 		if (!form) {
 			return;
 		}
+		previewUrl = null;
 		hideStatus = false;
 		const timer = setTimeout(() => {
 			hideStatus = true;
@@ -27,7 +38,7 @@
 	});
 </script>
 
-<form class="mx-auto my-8 max-w-lg px-4" method="POST">
+<form class="mx-auto my-8 max-w-lg px-4" method="POST" enctype="multipart/form-data" use:enhance>
 	<input type="hidden" name="series" value={series} />
 	<Field.Group>
 		<Field.Set>
@@ -37,8 +48,22 @@
 		<Field.Group>
 			<Field.Field>
 				<Field.Label for="add_image">{m.add_image()}</Field.Label>
-				<Button id="add_image" type="button">{m.add_file()}</Button>
-				<input type="hidden" name="image" value="TODO" />
+				<div class="flex h-25 items-center justify-center">
+					{#if previewUrl}
+						<img class="h-full" src={previewUrl} alt={m.add_preview()} />
+					{:else}
+						<div class="rounded-md border-2 p-4 text-muted-foreground">
+							<Cat size={64} />
+						</div>
+					{/if}
+				</div>
+				<Input
+					id="add_image"
+					name="image"
+					type="file"
+					accept="image/jpeg,image/png,image/webp,image/avif"
+					onchange={onFileChange}
+				/>
 			</Field.Field>
 			<Field.Field>
 				<Field.Label for="add_name">{m.add_name()}</Field.Label>

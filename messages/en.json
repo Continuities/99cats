@@ -24,7 +24,7 @@
 	"add_artist": "Name the artist",
 	"add_artist_url": "(Optional) Link to the artist's website",
 	"add_image": "Upload the cat",
-	"add_file": "Choose file",
+	"add_preview": "Cat preview",
 	"add_number": "Number the cat",
 	"add_success": "Uploaded cat #{number} ◝(ᵔᵕᵔ)◜",
 	"add_failure": "Uploading cat failed (╥﹏╥)"

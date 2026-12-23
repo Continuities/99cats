@@ -41,34 +41,6 @@ export const getCats = async (series: number): Promise<Cat[]> => {
 	return result.map(catFromRow);
 };
 
-const nullifyEmpty = (s: string | undefined) => ((s ?? '').length === 0 ? undefined : s);
-export const catFromForm = (form: FormData): Cat => {
-	const series = form.get('series');
-	const number = form.get('number');
-	const name = form.get('name');
-	const image = form.get('image');
-	const artist = form.get('artist');
-	const artistUrl = form.get('artist_url');
-
-	console.log(form);
-
-	for (const field of [series, number, name, image, artist]) {
-		if (field === null) {
-			throw new Error('Invalid form data');
-		}
-	}
-
-	return {
-		id: getId({ series: Number(series!.valueOf()), number: Number(number!.valueOf()) }),
-		series: Number(series!.valueOf()),
-		number: Number(number!.valueOf()),
-		name: name!.toString(),
-		image: image!.toString(),
-		artistName: artist!.toString(),
-		artistUrl: nullifyEmpty(artistUrl?.toString())
-	};
-};
-
 const catFromRow = (row: typeof CAT.$inferSelect) => {
 	const cat: Cat = {
 		id: row.id,

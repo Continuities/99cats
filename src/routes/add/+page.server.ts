@@ -1,7 +1,9 @@
 import { error } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { catFromForm, getCats, saveCat } from '#lib/server/db/cat.ts';
+import { getCats, getId, saveCat } from '#lib/server/db/cat.ts';
 import * as m from '#lib/paraglide/messages.js';
+import path from 'node:path';
+import { writeFile } from 'node:fs/promises';
 
 const SERIES = 1;
 
@@ -22,7 +24,8 @@ export const actions = {
 	default: async ({ request }) => {
 		try {
 			const data = await request.formData();
-			const cat = catFromForm(data);
+			const [cat, image] = catFromForm(data);
+			await saveFile(cat.image, image);
 			await saveCat(cat);
 			return { success: true, message: m.add_success({ number: cat.number }) };
 		} catch (e) {
@@ -31,3 +34,46 @@ export const actions = {
 		}
 	}
 } satisfies Actions;
+
+const saveFile = async (filename: string, file: File) => {
+	// TODO: support saving to bucket
+	const uploadPath = path.resolve('static', 'img', filename);
+	const buffer = Buffer.from(await file.arrayBuffer());
+	return writeFile(uploadPath, buffer);
+};
+
+const nullifyEmpty = (s: string | undefined) => ((s ?? '').length === 0 ? undefined : s);
+const catFromForm = (form: FormData): [Cat, File] => {
+	const series = form.get('series');
+	const number = form.get('number');
+	const name = form.get('name');
+	const image = form.get('image');
+	const artist = form.get('artist');
+	const artistUrl = form.get('artist_url');
+
+	for (const field of [series, number, name, image, artist]) {
+		if (field === null) {
+			throw new Error('Invalid form data');
+		}
+	}
+
+	if (!(image instanceof File) || !image.type.startsWith('image/')) {
+		throw new Error('Invalid image');
+	}
+	const imageFile: File = image;
+	const ext = imageFile.type.substring('image/'.length);
+	const fileName = `${crypto.randomUUID()}.${ext}`;
+
+	return [
+		{
+			id: getId({ series: Number(series!.valueOf()), number: Number(number!.valueOf()) }),
+			series: Number(series!.valueOf()),
+			number: Number(number!.valueOf()),
+			name: name!.toString(),
+			image: fileName,
+			artistName: artist!.toString(),
+			artistUrl: nullifyEmpty(artistUrl?.toString())
+		},
+		imageFile
+	];
+};
