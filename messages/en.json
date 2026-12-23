@@ -27,5 +27,6 @@
 	"add_preview": "Cat preview",
 	"add_number": "Number the cat",
 	"add_success": "Uploaded cat #{number} ◝(ᵔᵕᵔ)◜",
-	"add_failure": "Uploading cat failed (╥﹏╥)"
+	"add_failure": "Uploading cat failed (╥﹏╥)",
+	"add_poster": "Download the poster"
 }

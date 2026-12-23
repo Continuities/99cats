@@ -33,7 +33,7 @@
 		hideStatus = false;
 		const timer = setTimeout(() => {
 			hideStatus = true;
-		}, 5000);
+		}, 8000);
 		return () => clearTimeout(timer);
 	});
 </script>
@@ -62,6 +62,7 @@
 					name="image"
 					type="file"
 					accept="image/jpeg,image/png,image/webp,image/avif"
+					required
 					onchange={onFileChange}
 				/>
 			</Field.Field>
@@ -102,11 +103,11 @@
 
 {#if form && !hideStatus}
 	<div
-		class="pointer-events-none fixed inset-x-4 bottom-24 shadow-md"
+		class="pointer-events-none fixed inset-x-4 bottom-4 shadow-md"
 		transition:fade={{ duration: 200 }}
 	>
 		<Alert.Root
-			class={form.success ? 'border-accent bg-accent/20' : undefined}
+			class={form.success ? 'border-accent bg-accent' : undefined}
 			variant={!form.success ? 'destructive' : 'default'}
 		>
 			{#if form.success}
@@ -115,6 +116,13 @@
 				<CircleXIcon />
 			{/if}
 			<Alert.Title>{form.message}</Alert.Title>
+			{#if form.success}
+				<Alert.Description>
+					<a class="pointer-events-auto" href={`/c/${form.id}/poster.png`} target="_blank">
+						{m.add_poster()}
+					</a>
+				</Alert.Description>
+			{/if}
 		</Alert.Root>
 	</div>
 {/if}

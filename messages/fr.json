@@ -17,5 +17,16 @@
 	"what": "Qu'est-ce que 99chats?",
 	"what_intro": "Des chats errent dans les rues de Montréal!",
 	"what_description": "99cats est un projet d'art urbain public qui encourage l'exploration et la découverte de la ville et des riches communautés artistiques qu'elle abrite.",
-	"what_instructions": "Trouvez un chat et numérisez son code QR. 99cats garde la trace de tous les chats que vous avez trouvés, pour que vous puissiez épater vos amis."
+	"what_instructions": "Trouvez un chat et numérisez son code QR. 99cats garde la trace de tous les chats que vous avez trouvés, pour que vous puissiez épater vos amis.",
+	"add": "Ajouter un chat",
+	"add_description": "Ajoutez un nouveau chat sur 99cats. Une fois téléversé, vous pourrez générer une affiche prête à être placardée dans la rue!",
+	"add_name": "Nom du chat",
+	"add_artist": "Nom de l'artiste",
+	"add_artist_url": "(Facultatif) Lien vers le site Web de l'artiste",
+	"add_image": "Téléverser le chat",
+	"add_preview": "Aperçu du chat",
+	"add_number": "Numéro du chat",
+	"add_success": "Chat n° {number} ajouté! ◝(ᵔᵕᵔ)◜",
+	"add_failure": "Échec du téléversement du chat (╥﹏╥)",
+	"add_poster": "Télécharger l'affiche"
 }

@@ -27,7 +27,7 @@ export const actions = {
 			const [cat, image] = catFromForm(data);
 			await saveFile(cat.image, image);
 			await saveCat(cat);
-			return { success: true, message: m.add_success({ number: cat.number }) };
+			return { success: true, id: cat.id, message: m.add_success({ number: cat.number }) };
 		} catch (e) {
 			console.error('Failed to upload cat', e);
 			return { success: false, message: m.add_failure() };
