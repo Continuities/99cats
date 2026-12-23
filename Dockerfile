@@ -14,4 +14,5 @@ COPY package.json .
 EXPOSE 8080
 ENV NODE_ENV=production
 ENV PORT=8080
+RUN apk add --no-cache fontconfig font-liberation
 CMD ["node", "build"]

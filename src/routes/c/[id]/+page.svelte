@@ -10,6 +10,7 @@
 	import Badge from '#lib/components/badge/badge.svelte';
 	import ReleaseDialog from '#lib/components/release-dialog/release-dialog.svelte';
 	import { browser } from '$app/env';
+	import { IMAGE_PATH } from '$app/env/public';
 
 	let { data }: PageProps = $props();
 	let { cat, wasFound, canRelease } = $derived(data);
@@ -43,7 +44,7 @@
 			</a>
 		{/if}
 	</div>
-	<img src={cat.image} alt={cat.name} />
+	<img src={`${IMAGE_PATH}${cat.image}`} alt={cat.name} />
 	{#if isReleased}
 		<div class="p-4 text-lg">
 			{m.foundAt()}

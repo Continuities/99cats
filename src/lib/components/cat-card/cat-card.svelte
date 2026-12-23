@@ -2,12 +2,14 @@
 	import * as Card from '#ui/card/index.ts';
 	import * as m from '#lib/paraglide/messages.js';
 	import CatIcon from '@lucide/svelte/icons/cat';
+	import { IMAGE_PATH } from '$app/env/public';
+
 	let { image, name, number }: Partial<Cat> = $props();
 </script>
 
 <Card.Root class={`pt-0 ${image ? '' : 'opacity-50'}`}>
 	{#if image}
-		<img src={image} alt={name} class="aspect-video object-cover object-top" />
+		<img src={`${IMAGE_PATH}${image}`} alt={name} class="aspect-video object-cover object-top" />
 	{:else}
 		<div class="flex aspect-video items-center justify-center bg-background text-muted">
 			<CatIcon size="64" />

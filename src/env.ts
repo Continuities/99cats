@@ -25,5 +25,10 @@ export const variables = defineEnvVars({
 		description:
 			'Secret used to sign tokens. For production use 32 characters generated with high entropy. See [Better Auth installation](https://www.better-auth.com/docs/installation).',
 		schema: required('BETTER_AUTH_SECRET')
+	},
+	IMAGE_PATH: {
+		description: 'Base path for images.',
+		schema: required('IMAGE_PATH'),
+		public: true
 	}
 });

@@ -3,6 +3,7 @@ import { error, type RequestHandler } from '@sveltejs/kit';
 import sharp from 'sharp';
 import QRCode from 'qrcode';
 import * as m from '#lib/paraglide/messages.js';
+import { IMAGE_PATH } from '$app/env/public';
 
 const DPI = 300;
 const PAGE_INCHES = [8.5, 11];
@@ -29,9 +30,8 @@ export const GET: RequestHandler = async ({ url, fetch, params }) => {
 		if (hasLocation(cat)) {
 			error(404, 'Not found');
 		}
-		const imageResponse = await fetch(cat.image);
+		const imageResponse = await fetch(`${IMAGE_PATH}${cat.image}`);
 		const posterUrl = `${url.protocol}//${url.host}/c/${cat.id}?s=${secret}`;
-		console.log(posterUrl);
 		const imageBuffer = await sharp(await imageResponse.arrayBuffer())
 			.resize({
 				width: imageWidth,
