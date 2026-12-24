@@ -6,15 +6,10 @@
 	import * as Select from '#ui/select/index.js';
 	import { Button } from '#ui/button/index.js';
 	import { Input } from '#ui/input/index.js';
-	import * as Alert from '#ui/alert/index.js';
-	import CircleCheckIcon from '@lucide/svelte/icons/circle-check';
-	import CircleXIcon from '@lucide/svelte/icons/circle-x';
-	import { fade } from 'svelte/transition';
 	import { enhance } from '$app/forms';
 	import StatusMessage from '#lib/components/status-message/status-message.svelte';
 
 	let { data, form }: PageProps = $props();
-	let hideStatus = $state(true);
 	let { freeNumbers, series } = $derived(data);
 	let previewUrl = $state<string | null>(null);
 	let busy = $state(false);
