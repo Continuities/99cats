@@ -36,5 +36,10 @@ export const variables = defineEnvVars({
 	UPLOAD_BUCKET: {
 		description: 'Google Cloud bucket to upload to. If missing, uploads to the local filesystem.',
 		schema: optional('UPLOAD_BUCKET')
+	},
+	CURRENT_SERIES: {
+		description: 'The currently active series.',
+		schema: required('CURRENT_SERIES'),
+		public: true
 	}
 });

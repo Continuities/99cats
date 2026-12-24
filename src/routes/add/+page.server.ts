@@ -4,11 +4,17 @@ import * as m from '#lib/paraglide/messages.js';
 import path from 'node:path';
 import { writeFile } from 'node:fs/promises';
 import { UPLOAD_BUCKET } from '$app/env/private';
-import { Storage, type Bucket } from '@google-cloud/storage';
+import { Storage } from '@google-cloud/storage';
+import { canUpload } from '#lib/server/db/role.ts';
+import { error } from '@sveltejs/kit';
+import { CURRENT_SERIES } from '$app/env/public';
 
-const SERIES = 1;
+const SERIES = Number(CURRENT_SERIES);
 
-export const load: PageServerLoad = async () => {
+export const load: PageServerLoad = async ({ locals }) => {
+	if (!(await canUpload(locals.user?.id, SERIES))) {
+		error(401, 'Unauthorised');
+	}
 	const cats = await getCats(SERIES);
 	const usedNumbers = new Set(cats.map((c) => c.number));
 	const freeNumbers = Array(99)
@@ -22,7 +28,10 @@ export const load: PageServerLoad = async () => {
 };
 
 export const actions = {
-	default: async ({ request }) => {
+	default: async ({ locals, request }) => {
+		if (!(await canUpload(locals.user?.id, SERIES))) {
+			error(401, 'Unauthorised');
+		}
 		try {
 			const data = await request.formData();
 			const [cat, image] = catFromForm(data);

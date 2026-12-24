@@ -14,3 +14,12 @@ interface CatLocation {
 	latitude: number;
 	longitude: number;
 }
+
+type Role =
+	| {
+			type: 'admin';
+	  }
+	| {
+			type: 'uploader';
+			series: number;
+	  };

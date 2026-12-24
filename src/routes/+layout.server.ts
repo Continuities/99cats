@@ -1,8 +1,11 @@
 import type { LayoutServerLoad } from './$types';
+import { canUpload } from '#lib/server/db/role.ts';
+import { CURRENT_SERIES } from '$app/env/public';
 
 export const load: LayoutServerLoad = async ({ locals, depends }) => {
 	depends('user');
 	return {
-		user: locals.user
+		user: locals.user,
+		canUpload: await canUpload(locals.user?.id, Number(CURRENT_SERIES))
 	};
 };
