@@ -28,5 +28,13 @@
 	"add_number": "Number the cat",
 	"add_success": "Uploaded cat #{number} ◝(ᵔᵕᵔ)◜",
 	"add_failure": "Uploading cat failed (╥﹏╥)",
-	"add_poster": "Download the poster"
+	"add_poster": "Download the poster",
+	"user":"Profile",
+	"user_username": "Username",
+	"user_username_description": "Pick a unique username",
+	"user_register": "Register",
+	"user_register_description": "Register a new account",
+	"user_signin": "Sign in",
+	"user_signout": "Sign out",
+	"user_or": "or"
 }

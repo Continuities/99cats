@@ -11,6 +11,7 @@
 	import CircleXIcon from '@lucide/svelte/icons/circle-x';
 	import { fade } from 'svelte/transition';
 	import { enhance } from '$app/forms';
+	import StatusMessage from '#lib/components/status-message/status-message.svelte';
 
 	let { data, form }: PageProps = $props();
 	let hideStatus = $state(true);
@@ -27,16 +28,8 @@
 	};
 
 	$effect(() => {
-		if (!form) {
-			return;
-		}
 		busy = false;
 		previewUrl = null;
-		hideStatus = false;
-		const timer = setTimeout(() => {
-			hideStatus = true;
-		}, 8000);
-		return () => clearTimeout(timer);
 	});
 </script>
 
@@ -109,28 +102,15 @@
 	</Field.Group>
 </form>
 
-{#if form && !hideStatus}
-	<div
-		class="pointer-events-none fixed inset-x-4 bottom-4 shadow-md"
-		transition:fade={{ duration: 200 }}
-	>
-		<Alert.Root
-			class={form.success ? 'border-accent bg-accent' : undefined}
-			variant={!form.success ? 'destructive' : 'default'}
-		>
+{#if form}
+	<StatusMessage error={!form.success} timeout={8000}>
+		{form.message}
+		{#snippet description()}
 			{#if form.success}
-				<CircleCheckIcon />
-			{:else}
-				<CircleXIcon />
+				<a class="pointer-events-auto" href={`/c/${form.id}/poster.png`} target="_blank">
+					{m.add_poster()}
+				</a>
 			{/if}
-			<Alert.Title>{form.message}</Alert.Title>
-			{#if form.success}
-				<Alert.Description>
-					<a class="pointer-events-auto" href={`/c/${form.id}/poster.png`} target="_blank">
-						{m.add_poster()}
-					</a>
-				</Alert.Description>
-			{/if}
-		</Alert.Root>
-	</div>
+		{/snippet}
+	</StatusMessage>
 {/if}
