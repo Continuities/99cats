@@ -11,6 +11,7 @@
 	import * as m from '#lib/paraglide/messages.js';
 	import Cat from '@lucide/svelte/icons/cat';
 	import CircleQuestionMark from '@lucide/svelte/icons/circle-question-mark';
+	import CircleUserIcon from '@lucide/svelte/icons/circle-user';
 
 	let { children }: LayoutProps = $props();
 </script>
@@ -31,9 +32,14 @@
 			<Cat class="text-muted-foreground" size="32" />
 			{m.title()}
 		</a>
-		<a href="/about" aria-label={m.what()}>
-			<CircleQuestionMark />
-		</a>
+		<div class="flex gap-2">
+			<a href="/user" title={m.user()}>
+				<CircleUserIcon />
+			</a>
+			<a href="/about" title={m.what()}>
+				<CircleQuestionMark />
+			</a>
+		</div>
 	</nav>
 
 	<main class="grow">
