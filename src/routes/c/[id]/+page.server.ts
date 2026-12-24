@@ -28,7 +28,7 @@ export const actions = {
 		if (!canRelease(cat)) {
 			error(401, 'Unauthorised');
 		}
-		releaseCat(cat, { latitude, longitude });
+		await releaseCat(cat, { latitude, longitude });
 		console.log(`release the cat (${latitude}, ${longitude})!`);
 	}
 };
