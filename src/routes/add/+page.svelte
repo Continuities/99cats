@@ -23,6 +23,7 @@
 	};
 
 	$effect(() => {
+		void form;
 		busy = false;
 		previewUrl = null;
 	});

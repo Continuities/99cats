@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { fade } from 'svelte/transition';
+	import { slide } from 'svelte/transition';
 	import * as Alert from '#ui/alert/index.ts';
 	import CircleCheckIcon from '@lucide/svelte/icons/circle-check';
 	import CircleXIcon from '@lucide/svelte/icons/circle-x';
@@ -32,7 +32,7 @@
 {#if show}
 	<div
 		class="pointer-events-none fixed inset-x-4 bottom-14 mx-auto max-w-lg"
-		transition:fade={{ duration: 200 }}
+		transition:slide={{ duration: 200 }}
 	>
 		<Alert.Root
 			class={` shadow-md ${!error ? 'border-accent bg-accent' : ''}`}
