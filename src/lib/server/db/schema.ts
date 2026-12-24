@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { integer, sqliteTable, text, real, check } from 'drizzle-orm/sqlite-core';
+import { integer, sqliteTable, text, real, check, primaryKey } from 'drizzle-orm/sqlite-core';
 import { user } from './auth.schema';
 
 const randomSecret = () => crypto.getRandomValues(new Uint8Array(3)).toHex();
@@ -34,6 +34,7 @@ export const role = sqliteTable(
 		role: text({ enum: ['admin', 'uploader'] })
 	},
 	(t) => [
+		primaryKey({ name: 'user_role', columns: [t.user, t.role, t.series] }),
 		check('uploader_check', sql`${t.role} != 'uploader' OR ${t.series} IS NOT NULL`),
 		check('admin_check', sql`${t.role} != 'admin' OR ${t.series} IS NULL`)
 	]
