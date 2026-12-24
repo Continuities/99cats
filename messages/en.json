@@ -36,5 +36,11 @@
 	"user_register_description": "Register a new account",
 	"user_signin": "Sign in",
 	"user_signout": "Sign out",
-	"user_or": "or"
+	"user_or": "or",
+	"cats": "Cats",
+	"cats_number": "#",
+	"cats_series": "Series",
+	"cats_name": "Name",
+	"cats_poster": "poster",
+	"cats_released": "Released?"
 }

@@ -17,3 +17,14 @@ export const canUpload = async (userId: string | undefined, series: number) => {
 		);
 	return result.length > 0;
 };
+
+export const canSeeAllCats = async (userId: string | undefined) => {
+	if (!userId) {
+		return false;
+	}
+	const result = await db
+		.select()
+		.from(ROLE)
+		.where(and(eq(ROLE.user, userId), eq(ROLE.role, 'admin')));
+	return result.length > 0;
+};

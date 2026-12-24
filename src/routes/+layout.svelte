@@ -15,7 +15,7 @@
 	import CirclePlusIcon from '@lucide/svelte/icons/circle-plus';
 
 	let { children, data }: LayoutProps = $props();
-	let { canUpload } = $derived(data);
+	let { canUpload, canSeeAllCats } = $derived(data);
 </script>
 
 <svelte:head>
@@ -35,6 +35,11 @@
 			{m.title()}
 		</a>
 		<div class="flex gap-2">
+			{#if canSeeAllCats}
+				<a href="/cats" title={m.add()}>
+					<Cat />
+				</a>
+			{/if}
 			{#if canUpload}
 				<a href="/add" title={m.add()}>
 					<CirclePlusIcon />

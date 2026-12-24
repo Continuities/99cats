@@ -1,9 +1,11 @@
-import { getCat, hasLocation } from '#lib/server/db/cat.ts';
+import { getCat } from '#lib/server/db/cat.ts';
 import { error, type RequestHandler } from '@sveltejs/kit';
 import sharp from 'sharp';
 import QRCode from 'qrcode';
 import * as m from '#lib/paraglide/messages.js';
 import { IMAGE_PATH } from '$app/env/public';
+import { canSeeAllCats } from '#lib/server/db/role.ts';
+import { hasLocation } from '#lib/utils.ts';
 
 const DPI = 300;
 const PAGE_INCHES = [8.5, 11];
@@ -24,11 +26,13 @@ const infoHeight = INFO_INCHES[1] * DPI - marginY * 2;
 const numberHeight = infoHeight * NUMBER_PERCENT;
 const artistHeight = infoHeight - numberHeight - marginY;
 
-export const GET: RequestHandler = async ({ url, fetch, params }) => {
+export const GET: RequestHandler = async ({ locals, url, fetch, params }) => {
 	try {
 		const [cat, secret] = await getCat(params.id!);
 		if (hasLocation(cat)) {
-			error(404, 'Not found');
+			if (!(await canSeeAllCats(locals.user?.id))) {
+				error(404, 'Not found');
+			}
 		}
 		const imageResponse = await fetch(`${IMAGE_PATH}${cat.image}`);
 		const posterUrl = `${url.protocol}//${url.host}/c/${cat.id}?s=${secret}`;

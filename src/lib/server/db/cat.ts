@@ -2,6 +2,7 @@ import Sqids from 'sqids';
 import { cat as CAT } from './schema';
 import { db } from '.';
 import { eq } from 'drizzle-orm';
+import { hasLocation } from '#lib/utils.ts';
 
 const sqids = new Sqids({
 	minLength: 6
@@ -19,10 +20,12 @@ export const getCat = async (id: string): Promise<[Cat, string]> => {
 	return [catFromRow(result), result.secret ?? ''];
 };
 
-export const saveCat = async (cat: Cat) => db.insert(CAT).values(cat);
+export const getAllCats = async (): Promise<Cat[]> => {
+	const result = await db.select().from(CAT);
+	return result.map(catFromRow);
+};
 
-export const hasLocation = (o: any) =>
-	typeof o.latitude === 'number' && typeof o.longitude === 'number';
+export const saveCat = async (cat: Cat) => db.insert(CAT).values(cat);
 
 export const canRelease = (cat: Cat) => !hasLocation(cat);
 
