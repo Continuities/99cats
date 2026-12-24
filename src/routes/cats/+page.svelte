@@ -8,8 +8,8 @@
 	let { cats } = $derived(data);
 </script>
 
-<div class="p-4">
-	<h1 class="text-2xl">{m.cats()}</h1>
+<div class="px-4">
+	<h1 class="my-8 text-2xl">{m.cats()}</h1>
 	<Table.Root>
 		<Table.Header>
 			<Table.Row>

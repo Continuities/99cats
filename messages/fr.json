@@ -28,5 +28,19 @@
 	"add_number": "Numéro du chat",
 	"add_success": "Chat n° {number} ajouté! ◝(ᵔᵕᵔ)◜",
 	"add_failure": "Échec du téléversement du chat (╥﹏╥)",
-	"add_poster": "Télécharger l'affiche"
+	"add_poster": "Télécharger l'affiche",
+	"user":"Profile",
+	"user_username": "Nom d'utilisateur",
+	"user_username_description": "Choisissez un nom d'utilisateur unique",
+	"user_register": "S'inscrire",
+	"user_register_description" : "Créer un nouveau compte",
+	"user_signin": "Se connecter",
+	"user_signout": "Se déconnecter",
+	"user_or": "ou",
+	"cats" : "Tous les chats",
+	"cats_number": "n°",
+	"cats_series": "Série",
+	"cats_name": "Nom",
+	"chat_poster" : "Affiche",
+	"cats_released": "Sorti ?"
 }

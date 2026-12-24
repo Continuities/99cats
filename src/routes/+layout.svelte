@@ -36,7 +36,7 @@
 		</a>
 		<div class="flex gap-2">
 			{#if canSeeAllCats}
-				<a href="/cats" title={m.add()}>
+				<a href="/cats" title={m.cats()}>
 					<Cat />
 				</a>
 			{/if}
