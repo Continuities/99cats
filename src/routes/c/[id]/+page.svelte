@@ -13,7 +13,7 @@
 	import { IMAGE_PATH } from '$app/env/public';
 
 	let { data }: PageProps = $props();
-	let { cat, wasFound, canRelease } = $derived(data);
+	let { cat, wasFound, canRelease, sightings } = $derived(data);
 	let isReleased = $derived(typeof cat.latitude === 'number' && typeof cat.longitude === 'number');
 
 	$effect(() => {
@@ -43,6 +43,9 @@
 				<PaletteIcon size="18" />{cat.artistName}
 			</a>
 		{/if}
+		<div class="text-muted-foreground">
+			{m.foundBy({ sightings })}
+		</div>
 	</div>
 	<img src={`${IMAGE_PATH}${cat.image}`} alt={cat.name} />
 	{#if isReleased}

@@ -3,6 +3,17 @@
 	"title": "99cats",
 	"found": "You found a cat!",
 	"foundAt": "Found at",
+	"foundBy": [{
+		"declarations": [
+			"input sightings",
+			"local sightingsPlural = sightings: plural"
+		],
+		"selectors": ["sightingsPlural"],
+		"match": {
+			"sightingsPlural=one": "This cat has been found by {sightings} person",
+			"sightingsPlural=*": "This cat has been found by {sightings} people"
+		}
+	}],
 	"noCats": "Go find some cats!",
 	"catNumber": "Cat #{number}",
 	"clowder": "Visit your clowder",

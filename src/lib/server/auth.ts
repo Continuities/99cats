@@ -5,6 +5,7 @@ import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { sveltekitCookies } from 'better-auth/svelte-kit';
 import { getRequestEvent } from '$app/server';
 import { db } from '#lib/server/db/index.ts';
+import { role } from './db/schema';
 import { building } from '$app/env';
 import { APIError } from 'better-auth';
 
@@ -32,6 +33,7 @@ export const auth = betterAuth({
 					if (existing) {
 						throw new APIError('CONFLICT', { message: 'Username unavailable' });
 					}
+					const isFirst = (await ctx.context.internalAdapter.countTotalUsers()) === 0;
 					const user = await ctx.context.internalAdapter.createUser(
 						{
 							name: username,
@@ -40,6 +42,12 @@ export const auth = betterAuth({
 						},
 						{ method: 'passkey' }
 					);
+					if (isFirst) {
+						await db.insert(role).values({
+							user: user.id,
+							role: 'admin'
+						});
+					}
 					return { id: user.id, name: user.name };
 				}
 			}

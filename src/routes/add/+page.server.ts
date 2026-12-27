@@ -29,12 +29,14 @@ export const load: PageServerLoad = async ({ locals }) => {
 
 export const actions = {
 	default: async ({ locals, request }) => {
-		if (!(await canUpload(locals.user?.id, SERIES))) {
+		const { user } = locals;
+		if (!user || !(await canUpload(user.id, SERIES))) {
 			error(401, 'Unauthorised');
 		}
 		try {
 			const data = await request.formData();
 			const [cat, image] = catFromForm(data);
+			cat.uploader = user.id;
 			await saveFile(cat.image, image);
 			await saveCat(cat);
 			return { success: true, id: cat.id, message: m.add_success({ number: cat.number }) };

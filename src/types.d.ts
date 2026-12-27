@@ -8,6 +8,8 @@ interface Cat {
 	longitude?: number;
 	artistName?: string;
 	artistUrl?: string;
+	uploader?: string;
+	releaser?: string;
 }
 
 interface CatLocation {

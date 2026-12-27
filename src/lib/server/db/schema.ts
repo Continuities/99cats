@@ -16,7 +16,9 @@ export const cat = sqliteTable(
 		latitude: real('latitude'),
 		longitude: real('longitude'),
 		artistName: text('artist_name'),
-		artistUrl: text('artist_url')
+		artistUrl: text('artist_url'),
+		uploader: text('uploader').references(() => user.id),
+		releaser: text('releaser').references(() => user.id)
 	},
 	(t) => [
 		check('lat_check', sql`${t.latitude} >= -90.0 AND ${t.latitude} <= 90.0`),
@@ -29,7 +31,7 @@ export const role = sqliteTable(
 	{
 		user: text('user')
 			.notNull()
-			.references(() => user.id),
+			.references(() => user.id, { onDelete: 'cascade' }),
 		series: integer('series'),
 		role: text({ enum: ['admin', 'uploader'] })
 	},
@@ -38,6 +40,22 @@ export const role = sqliteTable(
 		check('uploader_check', sql`${t.role} != 'uploader' OR ${t.series} IS NOT NULL`),
 		check('admin_check', sql`${t.role} != 'admin' OR ${t.series} IS NULL`)
 	]
+);
+
+export const sighting = sqliteTable(
+	'sighting',
+	{
+		user: text('user')
+			.notNull()
+			.references(() => user.id, { onDelete: 'cascade' }),
+		cat: text('cat')
+			.notNull()
+			.references(() => cat.id, { onDelete: 'cascade' }),
+		foundAt: integer('found_at', { mode: 'timestamp' })
+			.notNull()
+			.default(sql`(unixepoch())`)
+	},
+	(t) => [primaryKey({ name: 'user_cat', columns: [t.user, t.cat] })]
 );
 
 export * from './auth.schema';

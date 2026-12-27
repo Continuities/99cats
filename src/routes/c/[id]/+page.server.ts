@@ -1,22 +1,28 @@
-import { canRelease, getCat, releaseCat } from '#lib/server/db/cat.ts';
+import { canRelease, findCat, getCat, numSightings, releaseCat } from '#lib/server/db/cat.ts';
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 
-export const load: PageServerLoad = async ({ url, params }) => {
+export const load: PageServerLoad = async ({ locals, url, params }) => {
 	const { id } = params;
+	const { user } = locals;
 	const providedSecret = url.searchParams.get('s') ?? '';
 	try {
 		const [cat, secret] = await getCat(id);
 		const wasFound = providedSecret === secret;
-		return { cat, wasFound, canRelease: canRelease(cat) };
+		if (user && wasFound) {
+			await findCat(cat.id, user.id);
+		}
+		const sightings = await numSightings(cat.id);
+		return { cat, sightings, wasFound, canRelease: canRelease(cat) };
 	} catch (e) {
 		error(404, 'Not found');
 	}
 };
 
 export const actions = {
-	release: async ({ params, request }) => {
+	release: async ({ locals, params, request }) => {
 		const { id } = params;
+		const { user } = locals;
 		const data = await request.formData();
 		const latitude = Number(data.get('latitude')?.valueOf());
 		const longitude = Number(data.get('longitude')?.valueOf());
@@ -28,7 +34,6 @@ export const actions = {
 		if (!canRelease(cat)) {
 			error(401, 'Unauthorised');
 		}
-		await releaseCat(cat, { latitude, longitude });
-		console.log(`release the cat (${latitude}, ${longitude})!`);
+		await releaseCat(cat, { latitude, longitude }, user?.id);
 	}
 };

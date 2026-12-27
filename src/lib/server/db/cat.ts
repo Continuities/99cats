@@ -1,5 +1,5 @@
 import Sqids from 'sqids';
-import { cat as CAT } from './schema';
+import { cat as CAT, sighting as SIGHTING } from './schema';
 import { db } from '.';
 import { eq } from 'drizzle-orm';
 import { hasLocation } from '#lib/utils.ts';
@@ -29,15 +29,32 @@ export const saveCat = async (cat: Cat) => db.insert(CAT).values(cat);
 
 export const canRelease = (cat: Cat) => !hasLocation(cat);
 
-export const releaseCat = async (cat: Cat, { latitude, longitude }: CatLocation) => {
+export const releaseCat = async (
+	cat: Cat,
+	{ latitude, longitude }: CatLocation,
+	releaser?: string
+) => {
 	await db
 		.update(CAT)
 		.set({
 			latitude,
-			longitude
+			longitude,
+			releaser
 		})
 		.where(eq(CAT.id, cat.id));
 };
+
+export const findCat = async (cat: string, user: string) => {
+	await db
+		.insert(SIGHTING)
+		.values({
+			cat,
+			user
+		})
+		.onConflictDoNothing();
+};
+
+export const numSightings = async (cat: string) => await db.$count(SIGHTING, eq(SIGHTING.cat, cat));
 
 export const getCats = async (series: number): Promise<Cat[]> => {
 	const result = await db.select().from(CAT).where(eq(CAT.series, series));
