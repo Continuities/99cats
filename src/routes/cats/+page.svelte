@@ -22,11 +22,7 @@
 			{#each cats as cat (cat.id)}
 				<Table.Row class="relative">
 					<Table.Cell>
-						<a
-							href="/c/{cat.id}"
-							target="_blank"
-							class="after:absolute after:inset-0 after:right-1/5"
-						>
+						<a href="/c/{cat.id}" class="after:absolute after:inset-0 after:right-1/5">
 							{cat.series}
 						</a>
 					</Table.Cell>
