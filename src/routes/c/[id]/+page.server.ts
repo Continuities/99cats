@@ -1,4 +1,4 @@
-import { canRelease, findCat, getCat, numSightings, releaseCat } from '#lib/server/db/cat.ts';
+import { canRelease, findCat, getCat, releaseCat } from '#lib/server/db/cat.ts';
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { auth } from '#lib/server/auth.js';
@@ -20,10 +20,12 @@ export const load: PageServerLoad = async ({ locals, url, params }) => {
 		const wasFound = providedSecret === secret;
 		if (wasFound) {
 			const user = await createAnonymousIfNeeded(locals.user);
-			await findCat(cat.id, user.id);
+			const { rowsAffected } = await findCat(cat.id, user.id);
+			if (rowsAffected > 0) {
+				cat.sightings += 1;
+			}
 		}
-		const sightings = await numSightings(cat.id);
-		return { cat, sightings, wasFound, canRelease: canRelease(cat) };
+		return { cat, wasFound, canRelease: canRelease(cat) };
 	} catch (e) {
 		error(404, 'Not found');
 	}

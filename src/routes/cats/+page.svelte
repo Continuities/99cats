@@ -4,6 +4,7 @@
 	import * as Table from '#ui/table/index.js';
 	import CircleCheckIcon from '@lucide/svelte/icons/circle-check';
 	import PrinterIcon from '@lucide/svelte/icons/printer';
+	import Badge from '#ui/badge/badge.svelte';
 	let { data } = $props();
 	let { cats } = $derived(data);
 </script>
@@ -30,7 +31,7 @@
 					<Table.Cell>{cat.name}</Table.Cell>
 					<Table.Cell class="w-12 text-end">
 						{#if hasLocation(cat)}
-							<CircleCheckIcon />
+							<Badge class="font-bold">{cat.sightings}</Badge>
 						{/if}
 					</Table.Cell>
 					<Table.Cell class="w-12 text-end">

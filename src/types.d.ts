@@ -4,6 +4,7 @@ interface Cat {
 	number: number;
 	name: string;
 	image: string;
+	sightings: number;
 	latitude?: number;
 	longitude?: number;
 	artistName?: string;
