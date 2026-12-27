@@ -1,7 +1,7 @@
 import Sqids from 'sqids';
 import { cat as CAT, sighting as SIGHTING } from './schema';
 import { db } from '.';
-import { eq } from 'drizzle-orm';
+import { eq, sql } from 'drizzle-orm';
 import { hasLocation } from '#lib/utils.ts';
 
 const sqids = new Sqids({
@@ -52,6 +52,14 @@ export const findCat = async (cat: string, user: string) => {
 			user
 		})
 		.onConflictDoNothing();
+};
+
+export const assignSightings = async (fromUser: string, toUser: string) => {
+	await db.run(sql`
+		UPDATE OR IGNORE ${SIGHTING}
+		SET user = ${toUser}
+		WHERE user = ${fromUser}
+	`);
 };
 
 export const numSightings = async (cat: string) => await db.$count(SIGHTING, eq(SIGHTING.cat, cat));

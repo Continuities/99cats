@@ -28,3 +28,5 @@ export const canSeeAllCats = async (userId: string | undefined) => {
 		.where(and(eq(ROLE.user, userId), eq(ROLE.role, 'admin')));
 	return result.length > 0;
 };
+
+export const adminNeeded = async () => (await db.$count(ROLE, eq(ROLE.role, 'admin'))) === 0;

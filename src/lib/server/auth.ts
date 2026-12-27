@@ -7,33 +7,41 @@ import { getRequestEvent } from '$app/server';
 import { db } from '#lib/server/db/index.ts';
 import { role } from './db/schema';
 import { building } from '$app/env';
-import { APIError } from 'better-auth';
+import { APIError, type Account, type User } from 'better-auth';
+import { anonymous } from 'better-auth/plugins';
+import { assignSightings } from './db/cat';
+import { createAuthMiddleware, getSessionFromCtx } from 'better-auth/api';
+import { adminNeeded } from './db/role';
 
 const normaliseUsername = (username: string | null | undefined) => username?.trim() ?? '';
 const emailFromUsername = (username: string) => `${username}@users.invalid`;
 
 export const auth = betterAuth({
+	appName: '99cats',
 	baseURL: building ? 'https://origin.invalid' : ORIGIN,
 	secret: building ? 'secret.invalid' : BETTER_AUTH_SECRET,
 	database: drizzleAdapter(db, { provider: 'sqlite' }),
 	emailAndPassword: { enabled: true },
 	plugins: [
+		anonymous({
+			onLinkAccount: async ({ anonymousUser, newUser }) => {
+				await assignSightings(anonymousUser.user.id, newUser.user.id);
+			}
+		}),
 		passkey({
 			registration: {
 				requireSession: false,
+
+				/*
+				 * resolveUser handles the case where a brand new user is created by registering a passkey
+				 */
 				resolveUser: async ({ ctx, context }) => {
 					// context is a string username
-					const username = normaliseUsername(context);
-					if (username.length === 0) {
-						throw new APIError('BAD_REQUEST', { message: 'Invalid username' });
-					}
-					const existing = await ctx.context.internalAdapter.findUserByEmail(
-						emailFromUsername(username)
+					const username = await validateUsername(
+						context,
+						ctx.context.internalAdapter.findUserByEmail
 					);
-					if (existing) {
-						throw new APIError('CONFLICT', { message: 'Username unavailable' });
-					}
-					const isFirst = (await ctx.context.internalAdapter.countTotalUsers()) === 0;
+					const isFirst = await adminNeeded();
 					const user = await ctx.context.internalAdapter.createUser(
 						{
 							name: username,
@@ -49,9 +57,57 @@ export const auth = betterAuth({
 						});
 					}
 					return { id: user.id, name: user.name };
+				},
+
+				/*
+				 * afterVerification handles the case where an anonymous user is converted to a
+				 * named user by registering a passkey
+				 */
+				afterVerification: async ({ ctx, context, user }) => {
+					const session = await getSessionFromCtx(ctx);
+					if (!session?.user.isAnonymous) {
+						return;
+					}
+					const username = await validateUsername(
+						context,
+						ctx.context.internalAdapter.findUserByEmail
+					);
+					await ctx.context.internalAdapter.updateUser(user.id, {
+						name: username,
+						email: emailFromUsername(username),
+						isAnonymous: false
+					});
 				}
 			}
 		}),
 		sveltekitCookies(getRequestEvent) // make sure this is the last plugin in the array
-	]
+	],
+	hooks: {
+		/*
+		 * This hook validates the username before the passkey ceremony, so we never
+		 * end up with failed validation causing orphaned clientsite passkeys
+		 */
+		before: createAuthMiddleware(async ({ path, query, context }) => {
+			if (path !== '/passkey/generate-register-options') {
+				return;
+			}
+			// Validate username in the before hook so we never end up with orphaned passkeys
+			await validateUsername(query?.context, context.internalAdapter.findUserByEmail);
+		})
+	}
 });
+
+const validateUsername = async (
+	arg: string | null | undefined,
+	findUserByEmail: (email: string) => Promise<{ user: User; accounts: Account[] } | null>
+): Promise<string> => {
+	const username = normaliseUsername(arg);
+	if (username.length === 0) {
+		throw new APIError('BAD_REQUEST', { message: 'Invalid username' });
+	}
+	const existing = await findUserByEmail(emailFromUsername(username));
+	if (existing) {
+		throw new APIError('CONFLICT', { message: 'Username unavailable' });
+	}
+	return username;
+};

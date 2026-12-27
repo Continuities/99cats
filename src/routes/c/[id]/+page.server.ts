@@ -1,15 +1,25 @@
 import { canRelease, findCat, getCat, numSightings, releaseCat } from '#lib/server/db/cat.ts';
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
+import { auth } from '#lib/server/auth.js';
+import type { User } from 'better-auth';
+
+const createAnonymousIfNeeded = async (user?: User): Promise<User> => {
+	if (user) {
+		return user;
+	}
+	const data = await auth.api.signInAnonymous();
+	return data.user;
+};
 
 export const load: PageServerLoad = async ({ locals, url, params }) => {
 	const { id } = params;
-	const { user } = locals;
 	const providedSecret = url.searchParams.get('s') ?? '';
 	try {
 		const [cat, secret] = await getCat(id);
 		const wasFound = providedSecret === secret;
-		if (user && wasFound) {
+		if (wasFound) {
+			const user = await createAnonymousIfNeeded(locals.user);
 			await findCat(cat.id, user.id);
 		}
 		const sightings = await numSightings(cat.id);

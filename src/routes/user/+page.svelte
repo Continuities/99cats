@@ -19,7 +19,7 @@
 
 <div class="mx-auto flex max-w-lg flex-col gap-8 px-4">
 	<h1 class="my-8 text-2xl">{m.user()}</h1>
-	{#if !user}
+	{#if !user || user.isAnonymous}
 		<Field.Group>
 			<Field.Set>
 				<Field.Legend>{m.user_register()}</Field.Legend>
