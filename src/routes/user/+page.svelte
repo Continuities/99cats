@@ -37,7 +37,7 @@
 							errorMessage = error.message;
 							errorKey = String(Date.now());
 						}
-						invalidate('user');
+						invalidate('app:user');
 					}}
 				>
 					{m.user_register()}
@@ -53,7 +53,7 @@
 					errorMessage = error.message;
 					errorKey = String(Date.now());
 				}
-				invalidate('user');
+				invalidate('app:user');
 			}}
 		>
 			{m.user_signin()}
@@ -68,7 +68,7 @@
 					errorMessage = error.message;
 					errorKey = String(Date.now());
 				}
-				invalidate('user');
+				invalidate('app:user');
 			}}
 		>
 			{m.user_signout()}
