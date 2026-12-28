@@ -37,6 +37,8 @@ export const actions = {
 			const data = await request.formData();
 			const [cat, image] = catFromForm(data);
 			cat.uploader = user.id;
+			// TODO: Create a 200x114 thumbnail
+			// TODO: Re-encode the main image to remove metadata
 			await saveFile(cat.image, image);
 			await saveCat(cat);
 			return { success: true, id: cat.id, message: m.add_success({ number: cat.number }) };
