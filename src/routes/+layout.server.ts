@@ -1,6 +1,6 @@
 import type { LayoutServerLoad } from './$types';
 import { canSeeAllCats, canUpload } from '#lib/server/db/role.ts';
-import { CURRENT_SERIES } from '$app/env/public';
+import { CURRENT_SERIES } from '$app/env/private';
 
 export const load: LayoutServerLoad = async ({ locals, depends }) => {
 	depends('app:user');

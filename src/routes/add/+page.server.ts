@@ -7,7 +7,7 @@ import { UPLOAD_BUCKET } from '$app/env/private';
 import { Storage } from '@google-cloud/storage';
 import { canUpload } from '#lib/server/db/role.ts';
 import { error } from '@sveltejs/kit';
-import { CURRENT_SERIES } from '$app/env/public';
+import { CURRENT_SERIES, IMAGE_FORMAT } from '$app/env/private';
 import sharp from 'sharp';
 import { thumbnail } from '#lib/utils.ts';
 
@@ -38,13 +38,13 @@ export const actions = {
 		}
 		try {
 			const data = await request.formData();
-			const [cat, image] = catFromForm(data);
+			const [cat, uploadedImage] = catFromForm(data);
 			cat.uploader = user.id;
-			const buffer = Buffer.from(await image.arrayBuffer());
+			const buffer = Buffer.from(await uploadedImage.arrayBuffer());
 			const thumb = await makeThumbnail(buffer);
-			// TODO: Re-encode the main image to remove metadata
-			await saveFile(cat.image, buffer, image.type);
-			await saveFile(thumbnail(cat.image), thumb, 'image/png');
+			const image = await makePosterImage(buffer);
+			await saveFile(cat.image, image, IMAGE_FORMAT);
+			await saveFile(thumbnail(cat.image), thumb, IMAGE_FORMAT);
 			await saveCat(cat);
 			return { success: true, id: cat.id, message: m.add_success({ number: cat.number }) };
 		} catch (e) {
@@ -88,7 +88,7 @@ const catFromForm = (form: FormData): [Cat, File] => {
 		throw new Error('Invalid image');
 	}
 	const imageFile: File = image;
-	const ext = imageFile.type.substring('image/'.length);
+	const ext = IMAGE_FORMAT.substring('image/'.length);
 	const fileName = `${crypto.randomUUID()}.${ext}`;
 
 	return [
@@ -115,3 +115,5 @@ const makeThumbnail = async (buffer: Buffer) =>
 		})
 		.png()
 		.toBuffer();
+
+const makePosterImage = async (buffer: Buffer) => await sharp(buffer).png().toBuffer();

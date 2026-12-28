@@ -39,7 +39,10 @@ export const variables = defineEnvVars({
 	},
 	CURRENT_SERIES: {
 		description: 'The currently active series.',
-		schema: required('CURRENT_SERIES'),
-		public: true
+		schema: required('CURRENT_SERIES')
+	},
+	IMAGE_FORMAT: {
+		description: 'MIMEtype of the image format to use',
+		schema: required('IMAGE_FORMAT')
 	}
 });
