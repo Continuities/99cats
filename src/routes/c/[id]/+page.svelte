@@ -3,7 +3,6 @@
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import * as m from '#lib/paraglide/messages.js';
-	import { addCat } from '#lib/clowder.ts';
 	import { Button } from '#ui/button/index.ts';
 	import CatIcon from '@lucide/svelte/icons/cat';
 	import PaletteIcon from '@lucide/svelte/icons/palette';
@@ -19,7 +18,6 @@
 
 	$effect(() => {
 		if (wasFound) {
-			addCat(cat);
 			goto(page.url.pathname, { state: {}, shallow: true, replace: true });
 		}
 	});

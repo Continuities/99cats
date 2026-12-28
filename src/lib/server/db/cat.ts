@@ -1,7 +1,7 @@
 import Sqids from 'sqids';
 import { cat as CAT, sighting as SIGHTING } from './schema';
 import { db } from '.';
-import { count, eq, getTableColumns, sql } from 'drizzle-orm';
+import { count, and, eq, getTableColumns, inArray, sql } from 'drizzle-orm';
 import { hasLocation } from '#lib/utils.ts';
 
 const sqids = new Sqids({
@@ -79,6 +79,22 @@ export const getCats = async (series: number): Promise<Cat[]> => {
 		.leftJoin(SIGHTING, eq(SIGHTING.cat, CAT.id))
 		.where(eq(CAT.series, series))
 		.groupBy(CAT.id);
+	return result.map(catFromRow);
+};
+
+export const getFoundCats = async (series: number, user: string): Promise<Cat[]> => {
+	const foundByUser = db
+		.select({ cat: SIGHTING.cat })
+		.from(SIGHTING)
+		.where(eq(SIGHTING.user, user));
+
+	const result = await db
+		.select({ ...getTableColumns(CAT), sightings: count(SIGHTING.user) })
+		.from(CAT)
+		.leftJoin(SIGHTING, eq(SIGHTING.cat, CAT.id))
+		.where(and(eq(CAT.series, series), inArray(CAT.id, foundByUser)))
+		.groupBy(CAT.id);
+
 	return result.map(catFromRow);
 };
 
