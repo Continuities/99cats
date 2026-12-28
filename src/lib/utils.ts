@@ -9,3 +9,5 @@ export type WithElementRef<T, U extends HTMLElement = HTMLElement> = T & { ref?:
 
 export const hasLocation = (o: any) =>
 	typeof o.latitude === 'number' && typeof o.longitude === 'number';
+
+export const thumbnail = (image: string) => `thumb/${image.split('.')[0]}.png`;

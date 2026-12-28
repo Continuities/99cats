@@ -5,6 +5,7 @@
 	import { onMount } from 'svelte';
 	import Spinner from '../ui/spinner/spinner.svelte';
 	import { browser } from '$app/env';
+	import MapPlaceholder from '../map-placeholder/map-placeholder.svelte';
 
 	interface Props {
 		cat: Cat;
@@ -55,13 +56,13 @@
 			<Dialog.Description>{m.releaseDescription()}</Dialog.Description>
 		</Dialog.Header>
 		{#if loadState === 'loading'}
-			<div class="flex w-full justify-center">
-				<Spinner class="size-18" />
-			</div>
+			<MapPlaceholder />
 		{:else if location && loadState === 'pending'}
 			{m.verifyLocation()}
 			{#if browser}
-				{#await import('#lib/components/cat-map/cat-map.svelte') then { default: CatMap }}
+				{#await import('#lib/components/cat-map/cat-map.svelte')}
+					<MapPlaceholder />
+				{:then { default: CatMap }}
 					<CatMap cats={[location]} center={location} />
 				{/await}
 			{/if}

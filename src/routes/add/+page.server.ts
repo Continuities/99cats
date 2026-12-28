@@ -2,14 +2,17 @@ import type { Actions, PageServerLoad } from './$types';
 import { getCats, getId, saveCat } from '#lib/server/db/cat.ts';
 import * as m from '#lib/paraglide/messages.js';
 import path from 'node:path';
-import { writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { UPLOAD_BUCKET } from '$app/env/private';
 import { Storage } from '@google-cloud/storage';
 import { canUpload } from '#lib/server/db/role.ts';
 import { error } from '@sveltejs/kit';
 import { CURRENT_SERIES } from '$app/env/public';
+import sharp from 'sharp';
+import { thumbnail } from '#lib/utils.ts';
 
 const SERIES = Number(CURRENT_SERIES);
+const THUMB = [200, 114];
 
 export const load: PageServerLoad = async ({ locals }) => {
 	if (!(await canUpload(locals.user?.id, SERIES))) {
@@ -37,9 +40,11 @@ export const actions = {
 			const data = await request.formData();
 			const [cat, image] = catFromForm(data);
 			cat.uploader = user.id;
-			// TODO: Create a 200x114 thumbnail
+			const buffer = Buffer.from(await image.arrayBuffer());
+			const thumb = await makeThumbnail(buffer);
 			// TODO: Re-encode the main image to remove metadata
-			await saveFile(cat.image, image);
+			await saveFile(cat.image, buffer, image.type);
+			await saveFile(thumbnail(cat.image), thumb, 'image/png');
 			await saveCat(cat);
 			return { success: true, id: cat.id, message: m.add_success({ number: cat.number }) };
 		} catch (e) {
@@ -49,18 +54,17 @@ export const actions = {
 	}
 } satisfies Actions;
 
-const saveFile = async (filename: string, file: File) => {
+const saveFile = async (filename: string, buffer: Buffer, contentType: string) => {
 	if (UPLOAD_BUCKET) {
 		const bucket = new Storage().bucket(UPLOAD_BUCKET);
-		const buffer = Buffer.from(await file.arrayBuffer());
 		return bucket.file(filename).save(buffer, {
 			resumable: false,
-			contentType: file.type,
+			contentType,
 			metadata: { cacheControl: 'public, max-age=31536000, immutable' }
 		});
 	} else {
 		const uploadPath = path.resolve('static', 'img', filename);
-		const buffer = Buffer.from(await file.arrayBuffer());
+		await mkdir(path.dirname(uploadPath), { recursive: true });
 		return writeFile(uploadPath, buffer);
 	}
 };
@@ -95,8 +99,19 @@ const catFromForm = (form: FormData): [Cat, File] => {
 			name: name!.toString(),
 			image: fileName,
 			artistName: artist!.toString(),
-			artistUrl: nullifyEmpty(artistUrl?.toString())
+			artistUrl: nullifyEmpty(artistUrl?.toString()),
+			sightings: 0
 		},
 		imageFile
 	];
 };
+
+const makeThumbnail = async (buffer: Buffer) =>
+	await sharp(buffer)
+		.resize({
+			width: THUMB[0],
+			height: THUMB[1],
+			fit: 'cover'
+		})
+		.png()
+		.toBuffer();
