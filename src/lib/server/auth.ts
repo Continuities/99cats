@@ -9,7 +9,7 @@ import { role } from './db/schema';
 import { building } from '$app/env';
 import { APIError, type Account, type User } from 'better-auth';
 import { anonymous } from 'better-auth/plugins';
-import { assignSightings } from './db/cat';
+import { assignReleased, assignSightings } from './db/cat';
 import { createAuthMiddleware, getSessionFromCtx } from 'better-auth/api';
 import { adminNeeded } from './db/role';
 
@@ -24,8 +24,13 @@ export const auth = betterAuth({
 	emailAndPassword: { enabled: true },
 	plugins: [
 		anonymous({
+			/*
+			 * onLinkAccount handles the case where an anonymous user logs
+			 * in to an existing account, and we sync it over.
+			 */
 			onLinkAccount: async ({ anonymousUser, newUser }) => {
 				await assignSightings(anonymousUser.user.id, newUser.user.id);
+				await assignReleased(anonymousUser.user.id, newUser.user.id);
 			}
 		}),
 		passkey({

@@ -17,15 +17,15 @@ export const load: PageServerLoad = async ({ locals, url, params }) => {
 	const providedSecret = url.searchParams.get('s') ?? '';
 	try {
 		const [cat, secret] = await getCat(id);
-		const wasFound = providedSecret === secret;
-		if (wasFound) {
+		const posterScanned = providedSecret === secret;
+		if (posterScanned) {
 			const user = await createAnonymousIfNeeded(locals.user);
 			const { rowsAffected } = await findCat(cat.id, user.id);
 			if (rowsAffected > 0) {
 				cat.sightings += 1;
 			}
 		}
-		return { cat, wasFound, canRelease: canRelease(cat) };
+		return { cat, posterScanned, canRelease: canRelease(cat) };
 	} catch (e) {
 		error(404, 'Not found');
 	}

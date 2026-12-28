@@ -13,11 +13,11 @@
 	import MapPlaceholder from '#lib/components/map-placeholder/map-placeholder.svelte';
 
 	let { data }: PageProps = $props();
-	let { cat, wasFound, canRelease } = $derived(data);
+	let { cat, posterScanned, canRelease } = $derived(data);
 	let isReleased = $derived(typeof cat.latitude === 'number' && typeof cat.longitude === 'number');
 
 	$effect(() => {
-		if (wasFound) {
+		if (posterScanned) {
 			goto(page.url.pathname, { state: {}, shallow: true, replace: true });
 		}
 	});
@@ -39,7 +39,7 @@
 		<div class="text-muted-foreground">
 			{m.foundBy({ sightings: cat.sightings })}
 		</div>
-		{#if wasFound && isReleased}
+		{#if posterScanned && isReleased}
 			<div class="pointer-events-none absolute top-2 right-2 overflow-hidden">
 				<FoundBadge colour="primary" />
 			</div>
@@ -62,7 +62,7 @@
 		{:else}
 			<MapPlaceholder />
 		{/if}
-	{:else if canRelease}
+	{:else if posterScanned && canRelease}
 		<ReleaseDialog {cat} />
 	{/if}
 </div>

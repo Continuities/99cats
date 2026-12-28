@@ -72,6 +72,15 @@ export const assignSightings = async (fromUser: string, toUser: string) => {
 	`);
 };
 
+export const assignReleased = async (fromUser: string, toUser: string) => {
+	await db
+		.update(CAT)
+		.set({
+			releaser: toUser
+		})
+		.where(eq(CAT.releaser, fromUser));
+};
+
 export const getCats = async (series: number): Promise<Cat[]> => {
 	const result = await db
 		.select({ ...getTableColumns(CAT), sightings: count(SIGHTING.user) })
